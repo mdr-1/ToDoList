@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -5,312 +6,419 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>待办事项</title>
 <style>
-* {
-margin: 0;
-padding: 0;
-box-sizing: border-box;
-}
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-body {
-font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-background: #f5f6f8;
-min-height: 100vh;
-display: flex;
-justify-content: center;
-padding: 48px 16px;
-color: #2c2c2c;
-}
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f5f6f8;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 48px 16px;
+    color: #2c2c2c;
+  }
 
-.card {
-width: 100%;
-max-width: 480px;
-background: #fff;
-border-radius: 16px;
-box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
-padding: 32px 28px;
-}
+  .card {
+    width: 100%;
+    max-width: 480px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    padding: 32px 28px;
+  }
 
-h1 {
-font-size: 22px;
-font-weight: 600;
-margin-bottom: 4px;
-}
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
 
-.subtitle {
-font-size: 13px;
-color: #999;
-margin-bottom: 24px;
-}
+  .subtitle {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 24px;
+  }
 
-.input-row {
-display: flex;
-gap: 10px;
-margin-bottom: 12px;
-}
+  /* 过期提示条 */
+  .alert {
+    display: none;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #fff0f0;
+    color: #ff5a5a;
+    font-size: 13px;
+  }
 
-.input-row input {
-flex: 1;
-border: 1px solid #e5e7eb;
-border-radius: 10px;
-padding: 12px 14px;
-font-size: 15px;
-outline: none;
-transition: border-color .2s;
-background: #fafafa;
-}
+  .alert.show {
+    display: block;
+  }
 
-.input-row input:focus {
-border-color: #6c8cff;
-background: #fff;
-}
+  .input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
 
-.input-row button {
-border: none;
-background: #4f6df5;
-color: #fff;
-border-radius: 10px;
-padding: 0 18px;
-font-size: 15px;
-cursor: pointer;
-transition: background .2s;
-}
+  .input-row input {
+    flex: 1;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .2s;
+    background: #fafafa;
+  }
 
-.input-row button:hover {
-background: #3d5bdf;
-}
+  .input-row input:focus {
+    border-color: #6c8cff;
+    background: #fff;
+  }
 
-.due-row {
-margin-bottom: 20px;
-}
-.due-row label {
-font-size:13px;
-color:#666;
-margin-right:8px;
-}
+  .input-row button {
+    border: none;
+    background: #4f6df5;
+    color: #fff;
+    border-radius: 10px;
+    padding: 0 18px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background .2s;
+  }
 
-ul {
-list-style: none;
-}
+  .input-row button:hover {
+    background: #3d5bdf;
+  }
 
-li {
-display: flex;
-align-items: flex-start;
-gap: 12px;
-padding: 13px 10px;
-border-bottom: 1px solid #f0f1f3;
-}
+  /* 截止时间选择行 */
+  .date-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #999;
+  }
 
-li:last-child {
-border-bottom: none;
-}
+  .date-row input {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 14px;
+    outline: none;
+    background: #fafafa;
+    color: #555;
+  }
 
-.checkbox {
-width: 20px;
-height: 20px;
-border: 1.5px solid #c8ccd4;
-border-radius: 6px;
-cursor: pointer;
-flex-shrink: 0;
-margin-top:2px;
-display: flex;
-align-items: center;
-justify-content: center;
-transition: all .2s;
-}
+  .date-row input:focus {
+    border-color: #6c8cff;
+    background: #fff;
+  }
 
-.checkbox.done {
-background: #4f6df5;
-border-color: #4f6df5;
-}
+  ul {
+    list-style: none;
+  }
 
-.checkbox.done::after {
-content: "✓";
-color: #fff;
-font-size: 13px;
-}
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 10px;
+    border-bottom: 1px solid #f0f1f3;
+  }
 
-.task-wrap {
-flex: 1;
-}
-.text {
-font-size: 15px;
-word-break: break-word;
-transition: color .2s;
-display:block;
-}
-.due-text {
-font-size:12px;
-color:#999;
-margin-top:4px;
-}
+  li:last-child {
+    border-bottom: none;
+  }
 
-li.done .text {
-color: #b0b3bb;
-text-decoration: line-through;
-}
+  .checkbox {
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid #c8ccd4;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s;
+  }
 
-.delete {
-border: none;
-background: none;
-color: #c8ccd4;
-font-size: 18px;
-cursor: pointer;
-padding: 4px 6px;
-border-radius: 6px;
-transition: all .2s;
-}
+  .checkbox.done {
+    background: #4f6df5;
+    border-color: #4f6df5;
+  }
 
-.delete:hover {
-color: #ff5a5a;
-background: #fff0f0;
-}
+  .checkbox.done::after {
+    content: "✓";
+    color: #fff;
+    font-size: 13px;
+  }
 
-.footer {
-margin-top: 20px;
-display: flex;
-justify-content: space-between;
-align-items: center;
-font-size: 13px;
-color: #999;
-}
+  .main {
+    flex: 1;
+    min-width: 0;
+  }
 
-.footer button {
-border: none;
-background: none;
-color: #999;
-font-size: 13px;
-cursor: pointer;
-}
+  .text {
+    font-size: 15px;
+    word-break: break-word;
+    transition: color .2s;
+  }
 
-.footer button:hover {
-color: #ff5a5a;
-}
+  li.done .text {
+    color: #b0b3bb;
+    text-decoration: line-through;
+  }
 
-.empty {
-text-align: center;
-color: #c0c3cb;
-font-size: 14px;
-padding: 32px 0;
-}
+  /* 任务项上展示的截止时间 */
+  .due {
+    margin-top: 3px;
+    font-size: 12px;
+    color: #9aa0ab;
+  }
+
+  /* 过期状态：截止时间标红 + 标签 */
+  .due.overdue {
+    color: #ff5a5a;
+  }
+
+  .badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 5px;
+    background: #fff0f0;
+    color: #ff5a5a;
+    font-size: 11px;
+  }
+
+  .delete {
+    border: none;
+    background: none;
+    color: #c8ccd4;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+    transition: all .2s;
+    flex-shrink: 0;
+  }
+
+  .delete:hover {
+    color: #ff5a5a;
+    background: #fff0f0;
+  }
+
+  .footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #999;
+  }
+
+  .footer button {
+    border: none;
+    background: none;
+    color: #999;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .footer button:hover {
+    color: #ff5a5a;
+  }
+
+  .empty {
+    text-align: center;
+    color: #c0c3cb;
+    font-size: 14px;
+    padding: 32px 0;
+  }
 </style>
 </head>
 <body>
-<div class="card">
-<h1>待办事项</h1>
-<p class="subtitle">保持专注，一件一件完成</p>
+  <div class="card">
+    <h1>待办事项</h1>
+    <p class="subtitle">保持专注，一件一件完成</p>
 
-<div class="input-row">
-<input type="text" id="taskInput" placeholder="添加一项新任务…">
-<button id="addBtn">添加</button>
-</div>
-<div class="due-row">
-<label>截止时间：</label>
-<input type="datetime-local" id="dueInput">
-</div>
+    <div class="alert" id="alertBox"></div>
 
-<ul id="taskList"></ul>
+    <div class="input-row">
+      <input type="text" id="taskInput" placeholder="添加一项新任务…" />
+      <button id="addBtn">添加</button>
+    </div>
 
-<div class="footer">
-<span id="countText">剩余 0 项</span>
-<button id="clearDone">清除已完成</button>
-</div>
-</div>
+    <div class="date-row">
+      <span>截止时间</span>
+      <input type="datetime-local" id="dueInput" />
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <div class="footer">
+      <span id="countText"></span>
+      <button id="clearDone">清除已完成</button>
+    </div>
+  </div>
 
 <script>
-const input = document.getElementById('taskInput');
-const dueInput = document.getElementById('dueInput');
-const list = document.getElementById('taskList');
-const addBtn = document.getElementById('addBtn');
-const countText = document.getElementById('countText');
-const clearBtn = document.getElementById('clearDone');
+  const input = document.getElementById('taskInput');
+  const dueInput = document.getElementById('dueInput');
+  const list = document.getElementById('taskList');
+  const addBtn = document.getElementById('addBtn');
+  const countText = document.getElementById('countText');
+  const clearBtn = document.getElementById('clearDone');
+  const alertBox = document.getElementById('alertBox');
 
-let tasks = JSON.parse(localStorage.getItem('todolist') || '[]');
+  let tasks = JSON.parse(localStorage.getItem('todolist') || '[]');
 
-function save() {
-  localStorage.setItem('todolist', JSON.stringify(tasks));
-}
+  // 已推送过通知的任务，避免重复弹窗（内存记录，刷新后重置）
+  const notified = new Set();
 
-function render() {
-  list.innerHTML = '';
-
-  if (tasks.length === 0) {
-    list.innerHTML = '<div class="empty">暂无任务，先添加一件吧</div>';
+  function save() {
+    localStorage.setItem('todolist', JSON.stringify(tasks));
   }
 
-  tasks.forEach((task, index) => {
-    const li = document.createElement('li');
-    if (task.done) li.classList.add('done');
+  // 把 datetime-local 的值转成可读格式：2026-11-23T18:30 -> 2026-11-23 18:30
+  function formatDue(value) {
+    if (!value) return '';
+    return value.replace('T', ' ');
+  }
 
-    const box = document.createElement('div');
-    box.className = 'checkbox' + (task.done ? ' done' : '');
-    box.onclick = () => toggle(index);
+  // 判断是否过期：未完成 + 设了截止时间 + 已过当前时刻
+  function isOverdue(task) {
+    if (task.done || !task.due) return false;
+    return new Date(task.due).getTime() < Date.now();
+  }
 
-    const wrap = document.createElement('div');
-    wrap.className = 'task-wrap';
+  // 浏览器桌面通知（未授权时静默降级，不影响页面使用）
+  function notify(task) {
+    if (!('Notification' in window)) return;
+    if (Notification.permission !== 'granted') return;
+    const key = task.content + '|' + task.due;
+    if (notified.has(key)) return;
+    notified.add(key);
+    new Notification('任务已过期', {
+      body: `${task.content}（截止 ${formatDue(task.due)}）`
+    });
+  }
 
-    const text = document.createElement('span');
-    text.className = 'text';
-    text.textContent = task.content;
-
-    let dueDom = '';
-    if (task.dueTime) {
-      dueDom = `<div class="due-text">截止：${task.dueTime}</div>`;
+  // 首次点击页面时申请通知权限（浏览器要求由用户手势触发）
+  document.addEventListener('click', () => {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
     }
-    wrap.innerHTML = text.outerHTML + dueDom;
+  }, { once: true });
 
-    const del = document.createElement('button');
-    del.className = 'delete';
-    del.textContent = '×';
-    del.onclick = () => remove(index);
+  function render() {
+    list.innerHTML = '';
 
-    li.append(box, wrap, del);
-    list.appendChild(li);
+    if (tasks.length === 0) {
+      list.innerHTML = '<div class="empty">暂无任务，先添加一件吧</div>';
+    }
+
+    let overdueCount = 0;
+
+    tasks.forEach((task, index) => {
+      const overdue = isOverdue(task);
+      if (overdue) overdueCount++;
+
+      const li = document.createElement('li');
+      if (task.done) li.classList.add('done');
+
+      const box = document.createElement('div');
+      box.className = 'checkbox' + (task.done ? ' done' : '');
+      box.onclick = () => toggle(index);
+
+      const main = document.createElement('div');
+      main.className = 'main';
+
+      const text = document.createElement('span');
+      text.className = 'text';
+      text.textContent = task.content;
+      main.appendChild(text);
+
+      if (task.due) {
+        const due = document.createElement('div');
+        due.className = 'due' + (overdue ? ' overdue' : '');
+        due.textContent = '🕐 ' + formatDue(task.due);
+        if (overdue) {
+          const badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.textContent = '已过期';
+          due.appendChild(badge);
+          notify(task);
+        }
+        main.appendChild(due);
+      }
+
+      const del = document.createElement('button');
+      del.className = 'delete';
+      del.textContent = '×';
+      del.onclick = () => remove(index);
+
+      li.append(box, main, del);
+      list.appendChild(li);
+    });
+
+    // 顶部过期提示条
+    if (overdueCount > 0) {
+      alertBox.textContent = `⚠ 有 ${overdueCount} 项任务已过期，请及时处理`;
+      alertBox.classList.add('show');
+    } else {
+      alertBox.classList.remove('show');
+    }
+
+    const left = tasks.filter(t => !t.done).length;
+    countText.textContent = `剩余 ${left} 项`;
+  }
+
+  function addTask() {
+    const content = input.value.trim();
+    if (!content) return;
+    tasks.push({ content, done: false, due: dueInput.value || '' });
+    input.value = '';
+    dueInput.value = '';
+    save();
+    render();
+  }
+
+  function toggle(index) {
+    tasks[index].done = !tasks[index].done;
+    save();
+    render();
+  }
+
+  function remove(index) {
+    tasks.splice(index, 1);
+    save();
+    render();
+  }
+
+  addBtn.onclick = addTask;
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') addTask();
   });
 
-  const left = tasks.filter(t => !t.done).length;
-  countText.textContent = `剩余 ${left} 项`;
-}
+  clearBtn.onclick = () => {
+    tasks = tasks.filter(t => !t.done);
+    save();
+    render();
+  };
 
-function addTask() {
-  const content = input.value.trim();
-  if (!content) return;
+  // 每分钟重算一次过期状态，时间跨过截止点后自动标红
+  setInterval(render, 60 * 1000);
 
-  tasks.push({
-    content,
-    done: false,
-    dueTime: dueInput.value
-  });
-
-  input.value = '';
-  dueInput.value = '';
-  save();
   render();
-}
-
-function toggle(index) {
-  tasks[index].done = !tasks[index].done;
-  save();
-  render();
-}
-
-function remove(index) {
-  tasks.splice(index, 1);
-  save();
-  render();
-}
-
-addBtn.onclick = addTask;
-input.addEventListener('keydown', e => {
-  if (e.key === 'Enter') addTask();
-});
-
-clearBtn.onclick = () => {
-  tasks = tasks.filter(t => !t.done);
-  save();
-  render();
-};
-
-render();
 </script>
 </body>
 </html>
