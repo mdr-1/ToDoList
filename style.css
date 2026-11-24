@@ -1,0 +1,237 @@
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f5f6f8;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 48px 16px;
+    color: #2c2c2c;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 480px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    padding: 32px 28px;
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 24px;
+  }
+
+  /* 过期提示条 */
+  .alert {
+    display: none;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #fff0f0;
+    color: #ff5a5a;
+    font-size: 13px;
+  }
+
+  .alert.show {
+    display: block;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .input-row input {
+    flex: 1;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .2s;
+    background: #fafafa;
+  }
+
+  .input-row input:focus {
+    border-color: #6c8cff;
+    background: #fff;
+  }
+
+  .input-row button {
+    border: none;
+    background: #4f6df5;
+    color: #fff;
+    border-radius: 10px;
+    padding: 0 18px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+
+  .input-row button:hover {
+    background: #3d5bdf;
+  }
+
+  /* 截止时间选择行 */
+  .date-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #999;
+  }
+
+  .date-row input {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 14px;
+    outline: none;
+    background: #fafafa;
+    color: #555;
+  }
+
+  .date-row input:focus {
+    border-color: #6c8cff;
+    background: #fff;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 10px;
+    border-bottom: 1px solid #f0f1f3;
+  }
+
+  li:last-child {
+    border-bottom: none;
+  }
+
+  .checkbox {
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid #c8ccd4;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s;
+  }
+
+  .checkbox.done {
+    background: #4f6df5;
+    border-color: #4f6df5;
+  }
+
+  .checkbox.done::after {
+    content: "✓";
+    color: #fff;
+    font-size: 13px;
+  }
+
+  .main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .text {
+    font-size: 15px;
+    word-break: break-word;
+    transition: color .2s;
+  }
+
+  li.done .text {
+    color: #b0b3bb;
+    text-decoration: line-through;
+  }
+
+  /* 任务项上展示的截止时间 */
+  .due {
+    margin-top: 3px;
+    font-size: 12px;
+    color: #9aa0ab;
+  }
+
+  /* 过期状态：截止时间标红 + 标签 */
+  .due.overdue {
+    color: #ff5a5a;
+  }
+
+  .badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 5px;
+    background: #fff0f0;
+    color: #ff5a5a;
+    font-size: 11px;
+  }
+
+  .delete {
+    border: none;
+    background: none;
+    color: #c8ccd4;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+    transition: all .2s;
+    flex-shrink: 0;
+  }
+
+  .delete:hover {
+    color: #ff5a5a;
+    background: #fff0f0;
+  }
+
+  .footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #999;
+  }
+
+  .footer button {
+    border: none;
+    background: none;
+    color: #999;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .footer button:hover {
+    color: #ff5a5a;
+  }
+
+  .empty {
+    text-align: center;
+    color: #c0c3cb;
+    font-size: 14px;
+    padding: 32px 0;
+  }
