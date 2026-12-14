@@ -169,6 +169,19 @@
     render();
   }
 
+  // 全部完成逻辑
+  function completeAll() {
+  // 遍历所有任务，把 done 设置为 true
+    tasks.forEach(task => {
+      task.done = true;
+    });
+    save();  // 保存到 localStorage
+    render();// 刷新页面渲染
+  }
+  // 绑定点击事件
+  completeBtn.onclick = completeAll;
+
+
   addBtn.onclick = addTask;
   input.addEventListener('keydown', e => {
     if (e.key === 'Enter') addTask();
