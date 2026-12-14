@@ -30,7 +30,7 @@
 
     <div class="footer">
       <span id="countText"></span>
-      <button id="clearDone">清除已完成</button>
+      <button id="clearDone">清除已完成任务</button>
     </div>
   </div>
 
@@ -42,6 +42,7 @@
   const countText = document.getElementById('countText');
   const clearBtn = document.getElementById('clearDone');
   const alertBox = document.getElementById('alertBox');
+  const completeBtn = document.getElementById('completeBtn');
 
   let tasks = JSON.parse(localStorage.getItem('todolist') || '[]');
 
